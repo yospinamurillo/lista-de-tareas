@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestor de Tareas</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+  <div class="page">
+    <header class="header">
+      <div class="brand">
+        <span class="brand-icon">✓</span>
+        <div>
+          <h1>Gestor de Tareas</h1>
+          <p class="subtitle">Organiza tu día. Guarda todo en MySQL.</p>
+        </div>
+      </div>
+      <div id="user-bar" class="user-bar hidden">
+        <span id="user-greeting" class="user-greeting"></span>
+        <button id="btn-logout" class="btn btn-ghost" type="button">Cerrar sesión</button>
+      </div>
+    </header>
+
+    <main>
+      <!-- Panel de autenticación -->
+      <section id="auth-panel" class="card auth-card">
+        <div class="tabs">
+          <button class="tab active" data-tab="login" type="button">Iniciar sesión</button>
+          <button class="tab" data-tab="register" type="button">Crear cuenta</button>
+        </div>
+
+        <form id="login-form" class="form" autocomplete="on">
+          <label class="field">
+            <span>Usuario</span>
+            <input type="text" name="username" placeholder="tu_usuario" required minlength="3" maxlength="50">
+          </label>
+          <label class="field">
+            <span>Contraseña</span>
+            <input type="password" name="password" placeholder="••••••" required minlength="6">
+          </label>
+          <button class="btn btn-primary" type="submit">Entrar</button>
+        </form>
+
+        <form id="register-form" class="form hidden" autocomplete="on">
+          <label class="field">
+            <span>Usuario</span>
+            <input type="text" name="username" placeholder="Elige un usuario" required minlength="3" maxlength="50">
+          </label>
+          <label class="field">
+            <span>Contraseña</span>
+            <input type="password" name="password" placeholder="Mínimo 6 caracteres" required minlength="6">
+          </label>
+          <label class="field">
+            <span>Confirmar contraseña</span>
+            <input type="password" name="confirm" placeholder="Repite la contraseña" required minlength="6">
+          </label>
+          <button class="btn btn-primary" type="submit">Crear cuenta</button>
+        </form>
+
+        <p id="auth-message" class="message" aria-live="polite"></p>
+      </section>
+
+      <!-- Panel de tareas -->
+      <section id="app-panel" class="hidden">
+        <div class="card">
+          <h2 class="section-title">Nueva tarea</h2>
+          <form id="task-form" class="form task-form">
+            <label class="field">
+              <span>Título</span>
+              <input type="text" name="title" placeholder="¿Qué necesitas hacer?" required maxlength="150">
+            </label>
+            <label class="field">
+              <span>Descripción (opcional)</span>
+              <textarea name="description" rows="2" placeholder="Detalles adicionales..."></textarea>
+            </label>
+            <button class="btn btn-primary" type="submit">Agregar tarea</button>
+          </form>
+          <p id="task-message" class="message" aria-live="polite"></p>
+        </div>
+
+        <div class="card">
+          <div class="list-header">
+            <h2 class="section-title">Mis tareas</h2>
+            <div class="filters">
+              <button class="chip active" data-filter="all" type="button">Todas</button>
+              <button class="chip" data-filter="pending" type="button">Pendientes</button>
+              <button class="chip" data-filter="done" type="button">Hechas</button>
+            </div>
+          </div>
+          <p id="task-stats" class="stats"></p>
+          <ul id="task-list" class="task-list"></ul>
+          <p id="empty-state" class="empty hidden">No hay tareas aquí todavía. ¡Agrega la primera!</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>Hecho con Flask + MySQL + HTML/CSS/JS</p>
+    </footer>
+  </div>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
